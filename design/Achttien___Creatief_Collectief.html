@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="nl" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achttien — Creatief Collectief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="45f2c42131c745ee===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-cobalt': '#0038FF',
+        'on-electric-cobalt': '#FFFFFF',
+        'punchy-mint': '#4CE5A3',
+        'on-punchy-mint': '#002113',
+        'deep-navy': '#2E4A7D',
+        'on-deep-navy': '#FFFFFF',
+        'canvas-offwhite': '#F7F8FA',
+        'on-canvas': '#191C1E',
+        'sticker-red': '#DE3730',
+        'on-sticker-red': '#070707',
+        'light-primary': '#0038FF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4CE5A3',
+        'light-on-secondary': '#002113',
+        'light-tertiary': '#2E4A7D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F7F8FA',
+        'light-on-surface': '#191C1E',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F0F1F3',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#AAABAD',
+        'light-outline-variant': '#E1E2E4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'collage-pop': '280ms',
+        'blender-shake': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'collage-pop': '0ms',
+        'blender-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'collage-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'blender-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes blender-vibrate {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-4px, -3px) rotate(-2.5deg); }
+      30% { transform: translate(4px, 2px) rotate(2.5deg); }
+      45% { transform: translate(-5px, 2px) rotate(-2deg); }
+      60% { transform: translate(4px, -3px) rotate(2deg); }
+      75% { transform: translate(-2px, 2px) rotate(-1deg); }
+    }
+    .is-blending {
+      animation: blender-vibrate 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes burst-pop {
+      0% { transform: scale(0.88) translateY(10px); opacity: 0.7; }
+      60% { transform: scale(1.06) translateY(-6px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .is-bursting {
+      animation: burst-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-blending, .is-bursting { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-punchy-mint selection:text-on-punchy-mint">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Top Bar -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <!-- Left: Circular cropped electric cobalt blue logo mark -->
+        <a href="#top" aria-label="Achttien home" class="group inline-flex items-center gap-gutter-sm rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-cobalt">
+          <span class="w-24 h-24 rounded-full bg-light-surface-container shadow-sm flex items-center justify-center overflow-hidden transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105 group-hover:-rotate-3">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxOTcgMTgzIj4KICA8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMzAuMS4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjEgQnVpbGQgMTM2KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICMwMDJmZTQ7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMzgsNzguN2MuNi0uMSwxLjEtLjQsMS43LS45bC0xLjUtOS41LTEsNC4zYy0xLjQsNS44LS4yLDYuMy44LDYuMU05My40LDk0LjZjMi40LS40LDQuNywxLjMsNS4xLDMuNy40LDIuNC0xLjMsNC43LTMuNyw1LjEtMi40LjQtNC43LTEuMy01LjEtMy43czEuMy00LjcsMy43LTUuMU0xNDcuNywxMjYuOGwtMS4zLTguM2MtLjUuMi0xLjEuNC0xLjcuNS00LjkuOC03LjYtMi43LTUuNS0xMS42bC40LTEuOWMuNS0yLjQsMS00LjMuOS01LjEtLjEtLjctLjctMS0xLjQtLjgtMS4xLjItMy4yLDEuNi00LjgsNC4ybC0zLjksMTYuOC03LjYsMS4yLjgtMy41aDBjLTIuNiwyLjgtNi4yLDUtMTAuOCw1LjctNS44LjktOS4zLTEtMTAuNi01di0uMWMtMi40LDQuMy01LjUsNy42LTkuMyw4LjItMi44LjUtNS40LS43LTYuMi00LjFoMGMtMi4yLDMuNC01LjEsNS45LTguNiw2LjUtNC43LjctOC4yLTIuMy02LjEtMTEuNGwzLjMtMTQuMS0zLjkuNiwxLTQsMy45LS42LDEuOS04LjRzMy4xLDMuMyw2LjksMi40Yy0uNSwyLjItMS4zLDQuOC0xLjMsNC44bDMuMi0uNy0xLDQtMy4yLjctMy41LDE1LjVjLTEuNCw1LjgtLjIsNi4zLjgsNi4xLDIuMy0uNCw0LjktNC4xLDcuMy0xMC4yaDBsMS45LTcuOSw3LjYtMS4yLTIuNiwxMC45Yy0xLjMsNS44LS40LDYuMy40LDYuMiwxLjktLjMsNC42LTQsNy0xMC4ydi0uMWMuOS02LjEsNC41LTEzLjMsMTIuMi0xNC41LDUuNC0uOSwxMC41LDEuOSw4LjUsOS4zLTEuMyw0LjYtNC43LDgtMTMuNiw4LjIsMCwwLS42LDUuMiw1LjQsNC4yLDQuNy0uOCw5LjMtNC42LDExLjctMTAuOWwyLjktMTIuNiw3LjYtMS4yLS42LDIuN2MuMi0uMywyLjgtMy4yLDYuNC00LjFsLTEuOC0xMWMtMS4zLjktMi44LDEuNi00LjQsMS45LTMuMS41LTUuNi0uNi02LjQtNGgwYy0yLjIsMy40LTQuOSw1LjgtOC40LDYuMy00LjkuOC03LjUtMi44LTUuNC0xMS43bC40LTEuOWMuNS0yLjUsMS00LjMuOS01LjEtLjEtLjctLjctMS0xLjUtLjgtMS4xLjItMy4yLDEuNi00LjgsNC4ybC0zLjksMTYuOC03LjYsMS4zLjgtMy41Yy0yLjYsMi44LTYuMSw1LTEwLjcsNS43LTUuOC45LTkuMy0xLjEtMTAuNy01LjFoMGMtMi40LDQuNC01LjUsNy42LTkuNiw4LjMtNC45LjgtNi4yLTMuMS02LjItMy4xLDAsMC0yLjcsNC41LTYuOCw1LjEtMy42LjYtNS44LTItNi40LTUuNC0uOC01LjEuOS0yMC4zLDEwLTIxLjcsNC42LS43LDYuMywzLDYuMywzbC44LTMuNCw3LjYtMS4yLTMuNiwxNS41Yy0xLjMsNS43LS40LDYuMy41LDYuMiwxLjktLjMsNC42LTQuMSw3LTEwLjQuOS02LjEsNC41LTEzLjIsMTIuMS0xNC40LDYuNy0xLjEsMTAuNiwzLjIsNy45LDExLjlsLTcuNiwxLjJjMS44LTYsMS44LTcuMy4zLTctNC4xLjYtNi4xLDkuNy01LjYsMTIuOS41LDMuMSwzLjcsMy4xLDUuNCwyLjgsNC42LS43LDkuMS00LjUsMTEuNi0xMC42bC4yLS41LDUuMi0yMi4zLDcuNi0xLjItMi45LDEyLjdzMy4xLTMuNyw3LjMtNC40YzMtLjUsNC44LjksNS4yLDMuNC4yLDEuMywwLDMtLjYsNS42bC0xLjQsNmMtMS4zLDUuOC0uMyw2LjMuNSw2LjIsMS44LS4zLDQuNS0zLjksNi44LTkuOWwuMS0uNCwyLjktMTIuNS0zLjkuNiwxLTQsMy45LS42LDEuMS00LjUtMS4yLTcuM2MtOS40LTYuNC0yMC44LTEwLjItMzMuMS0xMC4yLTMyLjctLjItNTkuMSwyNi4yLTU5LjEsNTguN3MyNi40LDU4LjgsNTguOSw1OC44YzE5LjEsMCwzNi4xLTkuMSw0Ni44LTIzLjJNMTE0LjUsMTAzLjRjLTMuNS42LTUuMSw3LjEtNS4xLDcuMSw0LjUuMSw1LjYtMi4yLDYuMi00LjUuNC0xLjUuNS0yLjgtMS4xLTIuNk02Mi45LDg1LjdsMS45LTguMXMtLjUtMi43LTIuNi0yLjNjLTMuOC42LTUuOSwxMC01LjQsMTMuMS4yLDEuMi44LDEuNywxLjgsMS41LDIuNi0uNSw0LjMtNC4yLDQuMy00LjIiLz4KPC9zdmc+" alt="Achttien logo" class="w-24 h-24 object-contain scale-110" data-stitch-original-src="06b2cdbc20e5cf8f===../../uploads/achttien_logo-zonder-tekst_blauw-d7fc06.svg">
+          </span>
+        </a>
+
+        <!-- Right: Clean floating pill buttons + playful mint green badge -->
+        <nav aria-label="Hoofdnavigatie" class="flex flex-wrap items-center justify-end gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#werk" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-electric-cobalt hover:text-on-electric-cobalt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Werk</span>
+          </a>
+
+          <a href="#collectief" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-electric-cobalt hover:text-on-electric-cobalt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Collectief</span>
+          </a>
+
+          <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-electric-cobalt hover:text-on-electric-cobalt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="nav-mix-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-punchy-mint text-on-punchy-mint px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-collage-pop ease-collage-pop hover:-rotate-2 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">blender</span>
+            <span data-design-text-token="label-lg">Mix iets nieuws</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Interactive "Blender" Hero Stage -->
+      <section aria-label="Interactieve Blender Hero" class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin pt-gutter-lg pb-section">
+        <div class="relative flex flex-col items-center justify-center pt-section pb-gutter-xl">
+
+          <!-- Bursting Collage Stage above and around the top of the blender -->
+          <div id="hero-burst-stage" class="relative w-full max-w-4xl min-h-[480px] flex items-end justify-center">
+
+            <!-- Floating Display Word: IDEEËN (top left burst) -->
+            <div class="burst-item absolute top-4 left-4 md:left-16 -rotate-6 select-none pointer-events-none">
+              <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-electric-cobalt tracking-tight">IDEEËN</span>
+            </div>
+
+            <!-- Floating Display Word: BRANDING (top right burst) -->
+            <div class="burst-item absolute top-2 right-4 md:right-12 rotate-6 select-none pointer-events-none">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-navy tracking-tight">BRANDING</span>
+            </div>
+
+            <!-- Floating Display Word: WEB (mid-left burst) -->
+            <div class="burst-item hidden sm:block absolute top-40 left-8 md:left-28 rotate-3 select-none pointer-events-none">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-electric-cobalt">WEB</span>
+            </div>
+
+            <!-- Floating Cutout Thumbnail 1 (top-center-left) -->
+            <div class="burst-item absolute top-14 left-1/4 -translate-x-1/2 -rotate-12 w-24 h-28 md:w-28 md:h-36 rounded-md overflow-hidden shadow-md bg-light-surface-container transition-transform duration-collage-pop ease-collage-pop hover:scale-110 hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt414he_hVuVvqi_htACtsHutnIxbYF03-KOGafGxy0LSTFklbHzhmxrLhb2cXiiyYB2L_1cQ3wpJwJNPkuSRB_WFvWEtxfjZnu5wMK5Mu2b0ZoTFtsxQzJSLhHhDaYgNtYYY7NwIOk7FleV217shF8FKNvzXDIF4nUK0QFwVI0gqey1vCNvz31LmWKn8Rz_a5KZEHJb_7GM4IRIvchgRoLJHhdUfSEmAECmjc6LhOllZqlx92yICRj61f5xYOPQ" alt="Kinetik Branding thumbnail" class="w-full h-full object-cover" data-stitch-original-src="14e33fae4b70208e===../../images/work_kinetik_branding.jpg">
+            </div>
+
+            <!-- Floating Cutout Thumbnail 2 (circular, top-center) -->
+            <div class="burst-item absolute top-0 left-1/2 -translate-x-1/2 rotate-6 w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-md bg-light-surface-container transition-transform duration-collage-pop ease-collage-pop hover:scale-110">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUeODZmxUYq1flOAJylkWSOyxJDEvopDFsEHMt4bEzo2Ff9CX0mb4b_pZ43pnIJoa_q0GqczWA9LJssZnpmOcNhvaBZzBUN55Fb3JvXPaXUt5fsu3CYQLlE9WTblBK1fkZV_6Q3sxDtpQcKxLCF0qSmdt6MV6ZkKzzc_R_6nyvliXWQSbaAZtx8kkfjYMiWi6F77m2SBw5e0NKr756he-EmYKFnTruopShi4dqwd6JiY1KpJGpxunEwux6tOl" alt="Sappig Festival thumbnail" class="w-full h-full object-cover" data-stitch-original-src="9e50e76ec8201d20===../../images/work_sappig_festival.jpg">
+            </div>
+
+            <!-- Floating Cutout Thumbnail 3 (top-center-right) -->
+            <div class="burst-item absolute top-16 right-1/4 translate-x-1/2 rotate-12 w-24 h-24 md:w-28 md:h-28 rounded-md overflow-hidden shadow-md bg-light-surface-container transition-transform duration-collage-pop ease-collage-pop hover:scale-110 hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3OC4UwIOxYGAYCqA9PtX2k9QAbaCGJtmUUZ2BaHrTica6OhZLxSiYm1Hk4vwNIB-GzzCd_B5ISJbob_HUvklOTsKZ4caEHWGLBbzDvBFrihAoDi0K_6eZ_oCy_E64OQdN6VjBNOS7ZhoRH3BM8sQjVcT9174-XS7Pbghu1HZxppote7bTBeGgZfcFSHjYAahlogYx4SVHFWi1SimALlwf6Z_Ed_JaQj0Gth6ywe0MuWh-TJWrbQqCnh8xHDvo" alt="Mokka Packaging thumbnail" class="w-full h-full object-cover" data-stitch-original-src="a3edaed65343e7fe===../../images/work_mokka_packaging.jpg">
+            </div>
+
+            <!-- Quirky Graphic Icons (inline SVG doodles bursting around the blender) -->
+            <svg class="burst-item absolute top-28 left-12 md:left-40 w-10 h-10 text-punchy-mint -rotate-12 pointer-events-none" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+              <path d="M24 2L28.8 17.2L44 12L33.2 24L44 36L28.8 30.8L24 46L19.2 30.8L4 36L14.8 24L4 12L19.2 17.2L24 2Z"></path>
+            </svg>
+
+            <svg class="burst-item absolute top-36 right-10 md:right-36 w-12 h-12 text-electric-cobalt rotate-12 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 40C16 20 26 48 34 24C42 4 50 38 58 18"></path>
+            </svg>
+
+            <svg class="burst-item hidden md:block absolute bottom-24 left-24 w-11 h-11 text-sticker-red -rotate-6 pointer-events-none" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+              <path d="M26 4L10 26H23L20 44L38 21H25L26 4Z"></path>
+            </svg>
+
+            <!-- Tilted Sticker: "Klik om te blenden" -->
+            <button id="sticker-blend-trigger" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="burst-item absolute top-36 md:top-32 right-6 md:right-24 z-20 inline-flex items-center gap-gutter-xs rounded-full bg-punchy-mint text-on-punchy-mint px-gutter-lg py-gutter-sm font-label text-label-lg -rotate-6 shadow-sm transition-transform duration-collage-pop ease-collage-pop hover:rotate-0 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Klik om te blenden</span>
+            </button>
+
+            <!-- Iconic Electric Blue Translucent 3D Blender -->
+            <button id="hero-blender-btn" type="button" aria-label="Klik op de blender om een nieuwe creatieve mix te maken" class="relative z-10 mt-section group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-electric-cobalt rounded-lg">
+              <img id="hero-blender-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCEbqp3Qo0B2iIGzoKE80PT1Zcgi8CkVFMIj6rTKrOdya2_enqe064nqelOcP8iJnvYXwzI8nkKmb_OTK_mBdjWLdWNYc8XSBwaiNErum_aQzdwMAPaj61-JL8dd-LZtIE43lpJZiukqIcWhG520-ycYbSoHC-Gq3CYz1DjdNhhwfEti4hpK3EYYFYGWfVj-uLrRjHJ9TitaVaaymKYLN1MiT6v9v5a-oImkrXZVuFAlNd0Rc_bV5E7Pg" alt="Achttien elektrische blauwe 3D blender met mintgroene splash sticker" class="w-64 md:w-80 h-auto object-contain mix-blend-multiply transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="63f369ad325fc577===../../uploads/blender-350x428-1-a8a618.png">
+            </button>
+          </div>
+
+          <!-- Interactive Blend Recipe Readout -->
+          <div class="mt-gutter-lg flex flex-col items-center gap-gutter-sm text-center">
+            <div class="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container px-gutter-lg py-gutter-xs shadow-sm">
+              <span class="material-symbols-outlined text-electric-cobalt text-title-md" aria-hidden="true">auto_awesome</span>
+              <p id="blend-status-text" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Vers geblend: 2 delen strategie + 1 scheut eigenwijs
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Floating Filter Bar -->
+      <section id="werk" aria-label="Filter portfolio" class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin pb-gutter-xl">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm" role="group" aria-label="Categorieën">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-filter="alles" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-pill inline-flex items-center rounded-full bg-electric-cobalt text-on-electric-cobalt px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Alles</span>
+          </button>
+
+          <!-- COMPONENT: chip-filter -->
+          <button data-filter="web" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-pill inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-punchy-mint hover:text-on-punchy-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Web &amp; Apps</span>
+          </button>
+
+          <button data-filter="branding" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-pill inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-punchy-mint hover:text-on-punchy-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Branding</span>
+          </button>
+
+          <button data-filter="campagnes" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-pill inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-punchy-mint hover:text-on-punchy-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Campagnes</span>
+          </button>
+
+          <button data-filter="collectief" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-pill inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-punchy-mint hover:text-on-punchy-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+            <span data-design-text-token="label-lg">Het Collectief</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Staggered Collage Portfolio Grid (Walrus NYC style) -->
+      <section aria-label="Portfolio en Collectief" class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin pb-section">
+        <div id="collage-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-page-margin gap-y-section items-start">
+
+          <!-- Item 1: Tall Rectangle — Kinetik Studio (Branding) -->
+          <article data-category="branding" data-title="Kinetik Studio" data-tag="Branding" data-summary="Eigenwijze riso-identiteit, posterserie en tactiel drukwerk voor een Amsterdams bewegingslab." class="portfolio-item group cursor-pointer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+            <div class="overflow-hidden rounded-md bg-light-surface-container-low aspect-[3/4] mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt414he_hVuVvqi_htACtsHutnIxbYF03-KOGafGxy0LSTFklbHzhmxrLhb2cXiiyYB2L_1cQ3wpJwJNPkuSRB_WFvWEtxfjZnu5wMK5Mu2b0ZoTFtsxQzJSLhHhDaYgNtYYY7NwIOk7FleV217shF8FKNvzXDIF4nUK0QFwVI0gqey1vCNvz31LmWKn8Rz_a5KZEHJb_7GM4IRIvchgRoLJHhdUfSEmAECmjc6LhOllZqlx92yICRj61f5xYOPQ" alt="Kinetik Studio branding posters en drukwerk" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="14e33fae4b70208e===../../images/work_kinetik_branding.jpg">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Kinetik Studio</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Branding</span>
+            </div>
+          </article>
+
+          <!-- Item 2: Circular Cutout (staggered down) — Sappig Festival (Campagnes) -->
+          <article data-category="campagnes" data-title="Sappig Festival" data-tag="Campagnes" data-summary="Zomerse campagne vol collage-energie, buitenreclame en festivalmerchandise." class="portfolio-item group cursor-pointer lg:mt-gutter-xl" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive">
+            <div class="overflow-hidden rounded-full bg-light-surface-container-low aspect-square mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUeODZmxUYq1flOAJylkWSOyxJDEvopDFsEHMt4bEzo2Ff9CX0mb4b_pZ43pnIJoa_q0GqczWA9LJssZnpmOcNhvaBZzBUN55Fb3JvXPaXUt5fsu3CYQLlE9WTblBK1fkZV_6Q3sxDtpQcKxLCF0qSmdt6MV6ZkKzzc_R_6nyvliXWQSbaAZtx8kkfjYMiWi6F77m2SBw5e0NKr756he-EmYKFnTruopShi4dqwd6JiY1KpJGpxunEwux6tOl" alt="Sappig Festival visuele campagne" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="9e50e76ec8201d20===../../images/work_sappig_festival.jpg">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Sappig Festival</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Campagnes</span>
+            </div>
+          </article>
+
+          <!-- Item 3: Landscape + Playful Mint Sticker Callout above — Vondel Cultuur App (Web & Apps) -->
+          <div data-category="web" class="portfolio-item flex flex-col gap-gutter-xl">
+            <!-- Playful Mint Sticker Callout -->
+            <aside data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-punchy-mint text-on-punchy-mint p-gutter-lg -rotate-2 self-start max-w-xs">
+              <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                <p class="font-headline text-headline-md" data-design-text-token="headline-md">100% vers geblend</p>
+              </div>
+              <p class="font-body text-body-md" data-design-text-token="body-md">Geen saaie templates, alleen scherp digitaal werk met karakter.</p>
+            </aside>
+
+            <article data-title="Vondel Cultuur App" data-tag="Web &amp; Apps" data-summary="Een speelse stads-app die verborgen exposities, filmavonden en live muziek in één oogopslag serveert." class="group cursor-pointer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="overflow-hidden rounded-md bg-light-surface-container-low aspect-[4/3] mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBULv_jLEP4hT7Ts3Xa7UanXmdWX5YIdE2-tyBqvNYHTXXmdM07yH5RGK1l2CxCA6uPtjCgKeT7UD4PvtatjQUiEUEIbaOKoyVRslbRnJg22j6WHcbEuQeowBwsRIIqbij_K5Ni114g7stmquCmwe9gQLstk_zGNnzIYd2swjTF3Iwmgewh8V2r-2Js4V1kbyUJtSMKdi2PrQGGfEZB48JQCdWR4qVJ_fzs7SuiEuNHkRiK9pS_E1a2YQ" alt="Vondel Cultuur App op smartphone" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="0774b256e4124762===../../images/work_vondel_app.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Vondel Cultuur App</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Web &amp; Apps</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Item 4: Duotone Navy Square Portrait — Bram Vermeer (Het Collectief) -->
+          <article id="collectief" data-category="collectief" data-title="Bram Vermeer" data-tag="Het Collectief" data-summary="Creative Director bij Achttien. Mixt merkstrategie met uitgesproken typografie en collage." class="portfolio-item group cursor-pointer">
+            <div class="relative overflow-hidden rounded-sm bg-deep-navy aspect-square mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrsJr8neb6QxB0WmXOvAfDzPIEZBH7vskmFYV8-YJrlFF_KPhMyMB_PmL-7CKovn23pn-4cI__iYTFiNIgJKdzZW5VlvXQ2m-AFRYpX_sHvyMachkePIOBq-OHqGhBNVYZZ9vEaeGCPz867ZDknEy26wRzAcevRQuw6JSjFanAaC-kyiAbeh3LFVn4KtjKN5oKxXRYNfngcIdjbpZDvfklZ4SKSDoGNTQ8rBeveo4imKAY" alt="Duotoon portret van Bram Vermeer" class="w-full h-full object-cover grayscale contrast-125 mix-blend-screen opacity-90 transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="09aa250ff14e56bc===../../images/team_bram.jpg">
+              <!-- Quirky white/red graphic overlay -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                <path d="M225 46L238 22L252 46L278 40L260 62L282 82L252 78L244 106L228 80L202 88L218 64L198 42L225 46Z" fill="#DE3730"></path>
+                <path d="M36 252C62 232 88 268 118 244" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path>
+                <circle cx="52" cy="54" r="10" stroke="#FFFFFF" stroke-width="5"></circle>
+              </svg>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Bram Vermeer</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Creative Director</span>
+            </div>
+          </article>
+
+          <!-- Item 5: Square Product Shot — Mokka Club (Branding) -->
+          <article data-category="branding" data-title="Mokka Club" data-tag="Branding" data-summary="Verpakkingsontwerp en sticker-systeem voor ambachtelijke cold brew blikjes." class="portfolio-item group cursor-pointer lg:-mt-gutter-lg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+            <div class="overflow-hidden rounded-md bg-light-surface-container-low aspect-square mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3OC4UwIOxYGAYCqA9PtX2k9QAbaCGJtmUUZ2BaHrTica6OhZLxSiYm1Hk4vwNIB-GzzCd_B5ISJbob_HUvklOTsKZ4caEHWGLBbzDvBFrihAoDi0K_6eZ_oCy_E64OQdN6VjBNOS7ZhoRH3BM8sQjVcT9174-XS7Pbghu1HZxppote7bTBeGgZfcFSHjYAahlogYx4SVHFWi1SimALlwf6Z_Ed_JaQj0Gth6ywe0MuWh-TJWrbQqCnh8xHDvo" alt="Mokka Club blikjes verpakkingsontwerp" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="a3edaed65343e7fe===../../images/work_mokka_packaging.jpg">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Mokka Club</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Branding</span>
+            </div>
+          </article>
+
+          <!-- Item 6: Tall Rectangle — Kunsthal Rotterdam (Campagnes) -->
+          <article data-category="campagnes" data-title="Kunsthal Open" data-tag="Campagnes" data-summary="Straatcampagne en buitenposters die voorbijgangers midden in de stad stil laten staan." class="portfolio-item group cursor-pointer lg:mt-gutter-xl" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+            <div class="overflow-hidden rounded-md bg-light-surface-container-low aspect-[3/4] mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0znkoJ50fBGvp1-UjVpp6iEVAaSLEsUNKkDIX2SR7UBWh_dcSVNnZafde1UNpyRXABCfuSIhNto3YfNqESAaRl6t0g44CYQFG0Qmf5bByb6YtooKZDsKQm_Hw47jF3mxQsFYEMBB7n7uupPxg30Nzao0xDSaz-HpCIDuJFDapQjGyU9x9JKq5ippbw4gpsbwhmY1gKu0jPEZ5r8vzFDWs-HbE6geKM6hzsosQ2JA1vZHLAbK3uSR7nn6px81mxw" alt="Kunsthal Open straatcampagne" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="c6692f1df42dd0d4===../../images/work_kunsthal_campaign.jpg">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Kunsthal Open</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Campagnes</span>
+            </div>
+          </article>
+
+          <!-- Item 7: Cobalt Blue Sticker Callout + Landscape Web Project — Blok Studio (Web & Apps) -->
+          <div data-category="web" class="portfolio-item flex flex-col gap-gutter-xl">
+            <article data-title="Blok Meubels" data-tag="Web &amp; Apps" data-summary="Interactieve 3D-configurator en webshop voor modulair Nederlands design." class="group cursor-pointer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="overflow-hidden rounded-md bg-light-surface-container-low aspect-[4/3] mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBysYIj0g7azilGCgO4KnsLTN50rMHUXOtXUSczSRl7lmlEwmOJbMdONn07uG19vxmpS8EAWYo0kFdbh1a-bcc9tj3iG3sJpIn4gwdNrGmTbbxz1cM23jvNJaejshyHqorJQB2CitLUgI0krCjAqarTQs8RO9y9EhjUHw10J68nYKyjqppQb8jVlHnyWQVB3Ur09371LmSos7kzqbr85X-ifqFfmKq-gz1YF6voveqLQaxWj66CJkm1i5HYPw" alt="Blok Meubels modulaire stoel" class="w-full h-full object-cover transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="159b16ca8af556e9===../../images/work_blok_furniture.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Blok Meubels</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Web &amp; Apps</span>
+              </div>
+            </article>
+
+            <!-- Cobalt Blue Sticker Callout -->
+            <aside data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-electric-cobalt text-on-electric-cobalt p-gutter-lg rotate-2 self-end max-w-xs">
+              <p class="font-headline text-headline-md" data-design-text-token="headline-md">18+ ideeën per uur</p>
+              <p class="font-body text-body-md mt-gutter-xs" data-design-text-token="body-md">Van snelle schets tot live digitaal product — altijd met lef.</p>
+            </aside>
+          </div>
+
+          <!-- Item 8: Duotone Navy Square Portrait — Lotte de Vries (Het Collectief) -->
+          <article data-category="collectief" data-title="Lotte de Vries" data-tag="Het Collectief" data-summary="Art Director &amp; Motion Designer. Geeft elk merk een ritme dat blijft hangen." class="portfolio-item group cursor-pointer lg:mt-gutter-lg">
+            <div class="relative overflow-hidden rounded-sm bg-deep-navy aspect-square mb-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiIU0VRMwUe6FMJ7oj8zY5dEfYaLwJA0eVqJOSJ942-Y3PEt758S-eHDGgZGbaiFVJF3_8tp4JppP2f1WkBVaJY2Cm0tY3eAhNEC-6dpCh8aPi2M4BDP0ekkY0eb3H4vyoJaRJfl82g5g3RVYE6PmovF7cwCWJOt30GB1lEENCBZwfrgx11TXit6Jzc9m1Rva023os8m1JMUrIxIiJK12NtUZeolpT2rea1VmLSh-8C_M" alt="Duotoon portret van Lotte de Vries" class="w-full h-full object-cover grayscale contrast-125 mix-blend-screen opacity-90 transition-transform duration-collage-pop ease-collage-pop group-hover:scale-105" data-stitch-original-src="d806dfae7eb0bf75===../../images/team_lot.jpg">
+              <!-- Quirky white/red graphic overlay -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                <path d="M44 58L64 36L80 58L98 34L114 62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M250 220L234 252H254L246 286L278 242H256L266 220H250Z" fill="#DE3730"></path>
+                <circle cx="268" cy="58" r="14" stroke="#DE3730" stroke-width="5"></circle>
+              </svg>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-electric-cobalt transition-colors duration-state-change" data-design-text-token="title-md">Lotte de Vries</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Art Director</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Statement Footer -->
+    <footer id="contact" class="w-full bg-electric-cobalt text-on-electric-cobalt">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-electric-cobalt text-balance">Klaar voor een straffe blend?</h2>
+          </div>
+
+          <div class="flex flex-col items-start md:items-end gap-gutter-md">
+            <a href="mailto:hallo@achttien.nl" class="inline-flex items-center gap-gutter-sm rounded-full bg-punchy-mint text-on-punchy-mint px-gutter-xl py-gutter-md font-title text-title-md transition-transform duration-collage-pop ease-collage-pop hover:-rotate-2 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-electric-cobalt">
+              <span data-design-text-token="title-md">hallo@achttien.nl</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl border-t border-on-electric-cobalt/20 flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-on-electric-cobalt" data-design-text-token="label-sm">© 2026 Achttien Collectief — Amsterdam</span>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#instagram" class="font-label text-label-lg text-on-electric-cobalt hover:text-punchy-mint transition-colors duration-state-change" data-design-text-token="label-lg">Instagram</a>
+            <a href="#linkedin" class="font-label text-label-lg text-on-electric-cobalt hover:text-punchy-mint transition-colors duration-state-change" data-design-text-token="label-lg">LinkedIn</a>
+            <a href="#behance" class="font-label text-label-lg text-on-electric-cobalt hover:text-punchy-mint transition-colors duration-state-change" data-design-text-token="label-lg">Behance</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightweight Project Quick-View Modal -->
+  <div id="project-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-on-canvas/40 p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg bg-light-surface-container p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span id="modal-tag" class="inline-block rounded-full bg-punchy-mint text-on-punchy-mint px-gutter-md py-gutter-xs font-label text-label-sm mb-gutter-sm" data-design-text-token="label-sm">Branding</span>
+          <h3 id="modal-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Project</h3>
+        </div>
+        <button id="modal-close-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sluit venster" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface transition-transform duration-state-change ease-state-change hover:scale-105 hover:bg-punchy-mint hover:text-on-punchy-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cobalt">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-summary" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const blenderBtn = document.getElementById('hero-blender-btn');
+      const blenderImg = document.getElementById('hero-blender-img');
+      const stickerTrigger = document.getElementById('sticker-blend-trigger');
+      const navMixBtn = document.getElementById('nav-mix-btn');
+      const burstItems = document.querySelectorAll('.burst-item');
+      const blendStatusText = document.getElementById('blend-status-text');
+
+      const recipes = [
+        'Vers geblend: 2 delen strategie + 1 scheut eigenwijs',
+        'Mix compleet: Kobaltblauw lef met mintgroene scherpte',
+        'Nieuwe batch: Digitaal vakwerk zonder saaie poeha',
+        'Straffe blend: Collage-energie recht uit de studio'
+      ];
+      let recipeIdx = 0;
+
+      function triggerBlend() {
+        if (blenderImg) {
+          blenderImg.classList.remove('is-blending');
+          void blenderImg.offsetWidth;
+          blenderImg.classList.add('is-blending');
+        }
+        burstItems.forEach((el, idx) => {
+          el.classList.remove('is-bursting');
+          void el.offsetWidth;
+          setTimeout(() => {
+            el.classList.add('is-bursting');
+          }, idx * 25);
+        });
+        recipeIdx = (recipeIdx + 1) % recipes.length;
+        if (blendStatusText) {
+          blendStatusText.textContent = recipes[recipeIdx];
+        }
+      }
+
+      if (blenderBtn) blenderBtn.addEventListener('click', triggerBlend);
+      if (stickerTrigger) stickerTrigger.addEventListener('click', triggerBlend);
+      if (navMixBtn) {
+        navMixBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(triggerBlend, 220);
+        });
+      }
+
+      // Filter Bar
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = pill.getAttribute('data-filter');
+          filterPills.forEach((p) => {
+            const isActive = p === pill;
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+              p.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'shadow-sm');
+              p.classList.add('bg-electric-cobalt', 'text-on-electric-cobalt');
+            } else {
+              p.classList.remove('bg-electric-cobalt', 'text-on-electric-cobalt');
+              p.classList.add('bg-light-surface-container', 'text-light-on-surface', 'shadow-sm');
+            }
+          });
+
+          portfolioItems.forEach((item) => {
+            const cat = item.getAttribute('data-category');
+            if (target === 'alles' || cat === target) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Project Modal
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalTag = document.getElementById('modal-tag');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      document.querySelectorAll('[data-title]').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!modal) return;
+          modalTitle.textContent = card.getAttribute('data-title') || '';
+          modalTag.textContent = card.getAttribute('data-tag') || '';
+          modalSummary.textContent = card.getAttribute('data-summary') || '';
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      if (modalCloseBtn && modal) {
+        modalCloseBtn.addEventListener('click', () => modal.setAttribute('hidden', ''));
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
