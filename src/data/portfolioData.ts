@@ -73,11 +73,11 @@ export const BLENDER_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrCEbqp3Qo0B2iIGzoKE80PT1Zcgi8CkVFMIj6rTKrOdya2_enqe064nqelOcP8iJnvYXwzI8nkKmb_OTK_mBdjWLdWNYc8XSBwaiNErum_aQzdwMAPaj61-JL8dd-LZtIE43lpJZiukqIcWhG520-ycYbSoHC-Gq3CYz1DjdNhhwfEti4hpK3EYYFYGWfVj-uLrRjHJ9TitaVaaymKYLN1MiT6v9v5a-oImkrXZVuFAlNd0Rc_bV5E7Pg';
 
 const GALLERY_RISO_SPREAD =
-  '/src/assets/images/gallery_riso_print_spread_1797498218521.jpg';
+  `${import.meta.env.BASE_URL}src/assets/images/gallery_riso_print_spread_1797498218521.jpg`;
 const GALLERY_DIGITAL_STUDIO =
-  '/src/assets/images/gallery_digital_product_studio_1797498217214.jpg';
+  `${import.meta.env.BASE_URL}src/assets/images/gallery_digital_product_studio_1797498217214.jpg`;
 const GALLERY_URBAN_CAMPAIGN =
-  '/src/assets/images/gallery_urban_poster_campaign_1797498218937.jpg';
+  `${import.meta.env.BASE_URL}src/assets/images/gallery_urban_poster_campaign_1797498218937.jpg`;
 
 const IMG_KINETIK =
   'https://lh3.googleusercontent.com/aida/ALJJyrAt414he_hVuVvqi_htACtsHutnIxbYF03-KOGafGxy0LSTFklbHzhmxrLhb2cXiiyYB2L_1cQ3wpJwJNPkuSRB_WFvWEtxfjZnu5wMK5Mu2b0ZoTFtsxQzJSLhHhDaYgNtYYY7NwIOk7FleV217shF8FKNvzXDIF4nUK0QFwVI0gqey1vCNvz31LmWKn8Rz_a5KZEHJb_7GM4IRIvchgRoLJHhdUfSEmAECmjc6LhOllZqlx92yICRj61f5xYOPQ';
@@ -662,7 +662,7 @@ export const COLLECTIVE_MEMBERS: PortfolioItem[] = [
     year: 'Achttien',
     client: 'Achttien Collectief',
     disciplines: ['Creatief Collectief', 'Concept & Creatie'],
-    imageUrl: '/assets/aistudio/Marie_888952ce.gif',
+    imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/Marie_888952ce.gif`,
     imageAlt: 'Portret van Marie Wynants',
     aspectClass: 'aspect-square',
     shapeClass: 'rounded-md',
@@ -677,7 +677,7 @@ export const COLLECTIVE_MEMBERS: PortfolioItem[] = [
     year: 'Achttien',
     client: 'Achttien Collectief',
     disciplines: ['Creatief Collectief', 'Concept & Creatie'],
-    imageUrl: '/assets/aistudio/Toon_1e2d1b63.gif',
+    imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/Toon_1e2d1b63.gif`,
     imageAlt: 'Portret van Toon Ingels',
     aspectClass: 'aspect-square',
     shapeClass: 'rounded-md',
@@ -692,7 +692,7 @@ export const COLLECTIVE_MEMBERS: PortfolioItem[] = [
     year: 'Achttien',
     client: 'Achttien Collectief',
     disciplines: ['Creatief Collectief', 'Concept & Creatie'],
-    imageUrl: '/assets/aistudio/Karel_11062349.gif',
+    imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/Karel_11062349.gif`,
     imageAlt: 'Portret van Karel Strosse',
     aspectClass: 'aspect-square',
     shapeClass: 'rounded-md',
