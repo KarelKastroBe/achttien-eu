@@ -70,7 +70,7 @@ export interface PortfolioItem {
 }
 
 export const BLENDER_IMAGE_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCEbqp3Qo0B2iIGzoKE80PT1Zcgi8CkVFMIj6rTKrOdya2_enqe064nqelOcP8iJnvYXwzI8nkKmb_OTK_mBdjWLdWNYc8XSBwaiNErum_aQzdwMAPaj61-JL8dd-LZtIE43lpJZiukqIcWhG520-ycYbSoHC-Gq3CYz1DjdNhhwfEti4hpK3EYYFYGWfVj-uLrRjHJ9TitaVaaymKYLN1MiT6v9v5a-oImkrXZVuFAlNd0Rc_bV5E7Pg';
+  `${import.meta.env.BASE_URL}src/assets/images/Blender-350x428-1.png`;
 
 const GALLERY_RISO_SPREAD =
   `${import.meta.env.BASE_URL}src/assets/images/gallery_riso_print_spread_1797498218521.jpg`;
@@ -80,17 +80,17 @@ const GALLERY_URBAN_CAMPAIGN =
   `${import.meta.env.BASE_URL}src/assets/images/gallery_urban_poster_campaign_1797498218937.jpg`;
 
 const IMG_KINETIK =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAt414he_hVuVvqi_htACtsHutnIxbYF03-KOGafGxy0LSTFklbHzhmxrLhb2cXiiyYB2L_1cQ3wpJwJNPkuSRB_WFvWEtxfjZnu5wMK5Mu2b0ZoTFtsxQzJSLhHhDaYgNtYYY7NwIOk7FleV217shF8FKNvzXDIF4nUK0QFwVI0gqey1vCNvz31LmWKn8Rz_a5KZEHJb_7GM4IRIvchgRoLJHhdUfSEmAECmjc6LhOllZqlx92yICRj61f5xYOPQ';
+  `${import.meta.env.BASE_URL}src/assets/images/project_kinetik_studio.jpg`;
 const IMG_SAPPIG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDMUeODZmxUYq1flOAJylkWSOyxJDEvopDFsEHMt4bEzo2Ff9CX0mb4b_pZ43pnIJoa_q0GqczWA9LJssZnpmOcNhvaBZzBUN55Fb3JvXPaXUt5fsu3CYQLlE9WTblBK1fkZV_6Q3sxDtpQcKxLCF0qSmdt6MV6ZkKzzc_R_6nyvliXWQSbaAZtx8kkfjYMiWi6F77m2SBw5e0NKr756he-EmYKFnTruopShi4dqwd6JiY1KpJGpxunEwux6tOl';
+  `${import.meta.env.BASE_URL}src/assets/images/project_sappig_festival.jpg`;
 const IMG_VONDEL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBULv_jLEP4hT7Ts3Xa7UanXmdWX5YIdE2-tyBqvNYHTXXmdM07yH5RGK1l2CxCA6uPtjCgKeT7UD4PvtatjQUiEUEIbaOKoyVRslbRnJg22j6WHcbEuQeowBwsRIIqbij_K5Ni114g7stmquCmwe9gQLstk_zGNnzIYd2swjTF3Iwmgewh8V2r-2Js4V1kbyUJtSMKdi2PrQGGfEZB48JQCdWR4qVJ_fzs7SuiEuNHkRiK9pS_E1a2YQ';
+  `${import.meta.env.BASE_URL}src/assets/images/project_vondel_app.jpg`;
 const IMG_MOKKA =
-  'https://lh3.googleusercontent.com/aida/ALJJyrB3OC4UwIOxYGAYCqA9PtX2k9QAbaCGJtmUUZ2BaHrTica6OhZLxSiYm1Hk4vwNIB-GzzCd_B5ISJbob_HUvklOTsKZ4caEHWGLBbzDvBFrihAoDi0K_6eZ_oCy_E64OQdN6VjBNOS7ZhoRH3BM8sQjVcT9174-XS7Pbghu1HZxppote7bTBeGgZfcFSHjYAahlogYx4SVHFWi1SimALlwf6Z_Ed_JaQj0Gth6ywe0MuWh-TJWrbQqCnh8xHDvo';
+  `${import.meta.env.BASE_URL}src/assets/images/project_mokka_club.jpg`;
 const IMG_KUNSTHAL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrD0znkoJ50fBGvp1-UjVpp6iEVAaSLEsUNKkDIX2SR7UBWh_dcSVNnZafde1UNpyRXABCfuSIhNto3YfNqESAaRl6t0g44CYQFG0Qmf5bByb6YtooKZDsKQm_Hw47jF3mxQsFYEMBB7n7uupPxg30Nzao0xDSaz-HpCIDuJFDapQjGyU9x9JKq5ippbw4gpsbwhmY1gKu0jPEZ5r8vzFDWs-HbE6geKM6hzsosQ2JA1vZHLAbK3uSR7nn6px81mxw';
+  `${import.meta.env.BASE_URL}src/assets/images/project_kunsthal_open.jpg`;
 const IMG_BLOK =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBysYIj0g7azilGCgO4KnsLTN50rMHUXOtXUSczSRl7lmlEwmOJbMdONn07uG19vxmpS8EAWYo0kFdbh1a-bcc9tj3iG3sJpIn4gwdNrGmTbbxz1cM23jvNJaejshyHqorJQB2CitLUgI0krCjAqarTQs8RO9y9EhjUHw10J68nYKyjqppQb8jVlHnyWQVB3Ur09371LmSos7kzqbr85X-ifqFfmKq-gz1YF6voveqLQaxWj66CJkm1i5HYPw';
+  `${import.meta.env.BASE_URL}src/assets/images/project_blok_meubels.jpg`;
 
 export const BLEND_RECIPES: string[] = [
   'Vers geblend: 2 delen strategie + 1 scheut eigenwijs',
